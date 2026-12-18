@@ -1,6 +1,6 @@
 # Nexus Dashboard
 
-> [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus) のWebベース管理ダッシュボード
+> [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot) のWebベース管理ダッシュボード
 
 [![Cloudflare Pages](https://img.shields.io/badge/デプロイ先-Cloudflare%20Pages-f07830?logo=cloudflare&logoColor=white)](https://nexus-dashboard-4nu.pages.dev)
 [![License](https://img.shields.io/badge/ライセンス-AGPL--3.0-blue)](./LICENSE)
@@ -11,7 +11,7 @@
 
 ## 概要
 
-Nexus Dashboardは [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus) の設定をWebブラウザから管理できるインターフェースです。Discordコマンドを使わずに、モデレーション設定・時報・申請システムなどをGUIで管理できます。
+Nexus Dashboardは [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot) の設定をWebブラウザから管理できるインターフェースです。Discordコマンドを使わずに、モデレーション設定・時報・申請システムなどをGUIで管理できます。
 
 ## 機能
 
@@ -49,13 +49,17 @@ nexus-dashboard/
 │   └── lib/            # api.js (Axiosインスタンス)
 ├── functions/
 │   └── api/
-│       ├── _utils/     # session.js, db.js
+│       ├── _middleware.js
+│       ├── _utils/     # session.js, db.js, access.js, validate.js
 │       ├── auth/       # login.js, callback.js, logout.js
 │       ├── guilds/     # index.js, [guildId]/*
 │       └── user.js
 ├── public/
 │   ├── favicon.svg
+│   ├── _headers
 │   └── _redirects
+├── .github/workflows/
+│   └── deploy.yml
 ├── wrangler.toml
 └── package.json
 ```
@@ -132,7 +136,7 @@ npx wrangler pages deploy dist --project-name=nexus-dashboard --branch=main
 
 ## 関連リポジトリ
 
-- [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus) — Bot本体
+- [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot) — Bot本体
 - [Nexus Pages](https://github.com/OCxeRu2951/Nexus-Pages) — 公開情報ページ（利用規約・プライバシーポリシー・申請確認）
 
 ## ライセンス

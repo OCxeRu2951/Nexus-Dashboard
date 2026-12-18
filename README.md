@@ -1,6 +1,6 @@
 # Nexus Dashboard
 
-> Web-based management dashboard for [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus)
+> Web-based management dashboard for [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot)
 
 [![Deploy to Cloudflare Pages](https://img.shields.io/badge/Deployed%20on-Cloudflare%20Pages-f07830?logo=cloudflare&logoColor=white)](https://nexus-dashboard-4nu.pages.dev)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](./LICENSE)
@@ -11,7 +11,7 @@
 
 ## Overview
 
-Nexus Dashboard is the web interface for configuring [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus). It allows server administrators to manage bot settings, moderation logs, hourly announcements, and application systems without using Discord commands.
+Nexus Dashboard is the web interface for configuring [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot). It allows server administrators to manage bot settings, moderation logs, hourly announcements, and application systems without using Discord commands.
 
 ## Features
 
@@ -49,13 +49,17 @@ nexus-dashboard/
 │   └── lib/            # api.js (Axios instance)
 ├── functions/
 │   └── api/
-│       ├── _utils/     # session.js, db.js
+│       ├── _middleware.js
+│       ├── _utils/     # session.js, db.js, access.js, validate.js
 │       ├── auth/       # login.js, callback.js, logout.js
 │       ├── guilds/     # index.js, [guildId]/*
 │       └── user.js
 ├── public/
 │   ├── favicon.svg
+│   ├── _headers
 │   └── _redirects
+├── .github/workflows/
+│   └── deploy.yml
 ├── wrangler.toml
 └── package.json
 ```
@@ -132,7 +136,7 @@ npx wrangler pages deploy dist --project-name=nexus-dashboard --branch=main
 
 ## Related
 
-- [Nexus Bot](https://github.com/OCxeRu2951/DiscordBot-Nexus) — The Discord bot itself
+- [Nexus Bot](https://github.com/OCxeRu2951/Nexus-DiscordBot) — The Discord bot itself
 - [Nexus Pages](https://github.com/OCxeRu2951/Nexus-Pages) — Public info pages (terms, privacy, status)
 
 ## License
